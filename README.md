@@ -1,40 +1,34 @@
 # Cryptocurrency Market Analysis and Prediction
 
-A research-oriented data analysis project exploring cryptocurrency price behaviour through statistical analysis, visualisation, and machine learning.
+A notebook-based research project exploring price behaviour, volatility, market features, trading-volume relationships, anomalies, and seasonal patterns across cryptocurrencies.
 
-## Project scope
+## Research questions
 
-The notebooks are organised around seven research questions:
-
-1. Price trends across the observation period
-2. Volatility patterns over time
-3. Feature importance for closing-price analysis
-4. Machine-learning price prediction
-5. Trading-volume and price relationships
-6. Anomaly detection for unusual market movements
-7. Weekly and monthly seasonal patterns
+1. **Price trends:** How does a market-level indexed price trend evolve over time?
+2. **Volatility:** How does the median daily return and its rolling volatility change?
+3. **Feature importance:** Which available market features help explain observed closing-price variation? This is descriptive model-based importance, not causal evidence.
+4. **Prediction:** How well do regression models predict next-day percentage returns compared with a zero-return baseline?
+5. **Trading volume:** How is within-coin trading-volume change associated with next-day returns?
+6. **Anomaly detection:** Which within-coin daily returns are unusually large under a z-score rule?
+7. **Seasonality:** Are there recurring weekday or month patterns in indexed market prices?
 
 ## Repository contents
 
-| Notebook | Focus |
+| Notebook | Research focus |
 |---|---|
-| `RQ1 Price Trend Analysis.ipynb` | Price trend exploration |
-| `rq2-volatility-modeling.ipynb` | Volatility analysis |
-| `rq3-feature-importance-for-price-prediction.ipynb` | Feature importance |
-| `rq4-how-accurately-can-machine-learning-models.ipynb` | Prediction evaluation |
-| `rq5-impact-of-trading-volume.ipynb` | Volume-price relationship |
-| `rq6-anomaly-detection.ipynb` | Anomaly detection |
-| `rq7-seasonal-patterns.ipynb` | Seasonality analysis |
+| `RQ1 Price Trend Analysis.ipynb` | Indexed price trends and moving averages |
+| `rq2-volatility-modeling.ipynb` | Rolling volatility of daily returns |
+| `rq3-feature-importance-for-price-prediction.ipynb` | Random Forest feature importance |
+| `rq4-how-accurately-can-machine-learning-models.ipynb` | Next-day return prediction and baseline comparison |
+| `rq5-impact-of-trading-volume.ipynb` | Per-coin volume/return correlations |
+| `rq6-anomaly-detection.ipynb` | Unusual within-coin returns |
+| `rq7-seasonal-patterns.ipynb` | Weekday/month patterns and STL decomposition |
 
 ## Dataset
 
 The project uses the [Top 100 Cryptocurrencies Daily Price Data (2025)](https://www.kaggle.com/datasets/mihikaajayjadhav/top-100-cryptocurrencies-daily-price-data-2025) dataset.
 
-1. Download the dataset from Kaggle.
-2. Place the extracted data files in a local `data/` directory, or attach the dataset through Kaggle Notebooks.
-3. If a notebook expects a different path or filename, update its dataset path before running it.
-
-Do not commit large raw datasets or API keys to this repository.
+Download `crypto_historical_365days.csv` and either attach it to Kaggle Notebooks or place it in a local `data/` directory. The notebooks also support the `CRYPTO_DATA_PATH` environment variable for a custom file location.
 
 ## Setup
 
@@ -49,35 +43,28 @@ Activate the environment:
 - Windows: `.venv\\Scripts\\activate`
 - macOS/Linux: `source .venv/bin/activate`
 
-Install dependencies:
+Install dependencies and launch Jupyter:
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-```
-
-Start Jupyter:
-
-```bash
 jupyter lab
 ```
 
-Open a notebook and run its cells from top to bottom. Run each research notebook independently unless it explicitly documents a dependency on another notebook.
+Open a notebook and run its cells from top to bottom. Generated tables and figures are saved to Kaggle's working directory when available, or to a local `outputs/` directory.
 
-## Outputs
+## Methodology notes
 
-Depending on the notebook, the analysis may produce data summaries, charts, model predictions, and evaluation results. Consult each notebook for its exact methodology and outputs.
+- Coins have very different nominal price scales. RQ1 and RQ7 normalize each coin to an initial index of 100 before aggregating.
+- RQ2 calculates returns within each coin before aggregating market-level volatility.
+- RQ4 uses a chronological holdout with a one-day embargo and predicts percentage returns, making cross-coin error comparisons more meaningful than raw-price errors.
+- RQ5 calculates correlations separately for each coin. Correlation does not establish that volume changes cause price movements.
+- RQ6 is a retrospective z-score screen; it is not a real-time trading signal.
+- RQ7's weekday/month averages are descriptive. A single year of data is not enough to establish stable recurring seasonal effects.
 
-## Reproducibility notes
+## Reproducibility and limitations
 
-- Results depend on the dataset version, selected date range, preprocessing, and model settings.
-- Record random seeds and package versions when reporting model comparisons.
-- Use chronological train/test splits for time-series prediction to avoid leaking future information into training.
-- Treat model predictions as experimental analysis, not financial advice.
-
-## Current limitations
-
-This repository is notebook-based. A consolidated command-line pipeline, automated tests, and a packaged application are not currently documented here. Performance metrics should be added only after rerunning the notebooks and verifying the outputs.
+Results depend on the dataset version, missing-value handling, and model settings. Rerun notebooks before quoting metrics. Do not interpret exploratory correlations, feature importance, or anomaly flags as investment recommendations.
 
 ## Author
 
