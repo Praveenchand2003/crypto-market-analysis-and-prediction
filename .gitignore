@@ -13,7 +13,6 @@ venv/
 # Local datasets and generated outputs
 data/
 outputs/
-*.csv
 *.parquet
 *.joblib
 *.pkl
