@@ -1,3 +1,5 @@
+[![Validate notebooks](https://github.com/Praveenchand2003/crypto-market-analysis-and-prediction/actions/workflows/validate-notebooks.yml/badge.svg)](https://github.com/Praveenchand2003/crypto-market-analysis-and-prediction/actions/workflows/validate-notebooks.yml)
+
 # Cryptocurrency Market Analysis and Prediction
 
 A notebook-based research project exploring price behaviour, volatility, market features, trading-volume relationships, anomalies, and seasonal patterns across cryptocurrencies.
@@ -69,3 +71,7 @@ Results depend on the dataset version, missing-value handling, and model setting
 ## Author
 
 **Praveen Chand Somarouthu**
+
+## Notebook validation
+
+Run `python scripts/validate_notebooks.py` to check notebook JSON and Python cell syntax locally. GitHub Actions runs the same check on pushes and pull requests.
