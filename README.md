@@ -1,45 +1,84 @@
-# crypto-market-analysis-and-prediction
-## Project Objective
+# Cryptocurrency Market Analysis and Prediction
 
-The aim of this project is to analyze cryptocurrency prices and market behavior using statistical analysis, visualization, and machine learning models. The project investigates price trends, volatility, feature importance, prediction accuracy, volume-price relationships, anomalies, and seasonal patterns.
+A research-oriented data analysis project exploring cryptocurrency price behaviour through statistical analysis, visualisation, and machine learning.
 
-## Research Questions
+## Project scope
 
-1. What are the short-term and long-term trends in cryptocurrency prices over the observed period?
-2. How does price volatility vary over time, and can it be quantitatively modeled?
-3. Which available features most significantly influence the cryptocurrency closing price?
-4. How accurately can machine learning models predict future cryptocurrency prices?
-5. What is the relationship between trading volume and price movements?
-6. Can unusual cryptocurrency price spikes and drops be detected as anomalies?
-7. Are there recurring weekly or monthly seasonal patterns in cryptocurrency prices?
+The notebooks are organised around seven research questions:
 
-Source Link:
-https://www.kaggle.com/datasets/mihikaajayjadhav/top-100-cryptocurrencies-daily-price-data-2025
+1. Price trends across the observation period
+2. Volatility patterns over time
+3. Feature importance for closing-price analysis
+4. Machine-learning price prediction
+5. Trading-volume and price relationships
+6. Anomaly detection for unusual market movements
+7. Weekly and monthly seasonal patterns
 
-How to Run This Project
-🔹 Step 1: Get Dataset
-Go to Kaggle
-Download the dataset files
+## Repository contents
 
-🔹 Step 2: Upload Dataset
-Place the downloaded files in your project folder
-OR
-Upload them to Kaggle Notebook environment
+| Notebook | Focus |
+|---|---|
+| `RQ1 Price Trend Analysis.ipynb` | Price trend exploration |
+| `rq2-volatility-modeling.ipynb` | Volatility analysis |
+| `rq3-feature-importance-for-price-prediction.ipynb` | Feature importance |
+| `rq4-how-accurately-can-machine-learning-models.ipynb` | Prediction evaluation |
+| `rq5-impact-of-trading-volume.ipynb` | Volume-price relationship |
+| `rq6-anomaly-detection.ipynb` | Anomaly detection |
+| `rq7-seasonal-patterns.ipynb` | Seasonality analysis |
 
-🔹 Step 3: Open Notebooks
-Open the .ipynb files in:
-Jupyter Notebook
-OR Kaggle Notebooks
+## Dataset
 
-🔹 Step 4: Run the Code
-Run all cells step by step
-The code will:
-Load dataset
-Perform preprocessing
-Train model
-Generate predictions
+The project uses the [Top 100 Cryptocurrencies Daily Price Data (2025)](https://www.kaggle.com/datasets/mihikaajayjadhav/top-100-cryptocurrencies-daily-price-data-2025) dataset.
 
-🔹 Step 5: Output
-You will get:
-Prediction results
-Tables and Graphs
+1. Download the dataset from Kaggle.
+2. Place the extracted data files in a local `data/` directory, or attach the dataset through Kaggle Notebooks.
+3. If a notebook expects a different path or filename, update its dataset path before running it.
+
+Do not commit large raw datasets or API keys to this repository.
+
+## Setup
+
+Python 3.10 or newer is recommended.
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment:
+
+- Windows: `.venv\\Scripts\\activate`
+- macOS/Linux: `source .venv/bin/activate`
+
+Install dependencies:
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Start Jupyter:
+
+```bash
+jupyter lab
+```
+
+Open a notebook and run its cells from top to bottom. Run each research notebook independently unless it explicitly documents a dependency on another notebook.
+
+## Outputs
+
+Depending on the notebook, the analysis may produce data summaries, charts, model predictions, and evaluation results. Consult each notebook for its exact methodology and outputs.
+
+## Reproducibility notes
+
+- Results depend on the dataset version, selected date range, preprocessing, and model settings.
+- Record random seeds and package versions when reporting model comparisons.
+- Use chronological train/test splits for time-series prediction to avoid leaking future information into training.
+- Treat model predictions as experimental analysis, not financial advice.
+
+## Current limitations
+
+This repository is notebook-based. A consolidated command-line pipeline, automated tests, and a packaged application are not currently documented here. Performance metrics should be added only after rerunning the notebooks and verifying the outputs.
+
+## Author
+
+**Praveen Chand Somarouthu**
