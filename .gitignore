@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local datasets and generated outputs
+data/
+outputs/
+*.csv
+*.parquet
+*.joblib
+*.pkl
+*.model
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
